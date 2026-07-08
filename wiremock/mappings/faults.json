@@ -1,0 +1,49 @@
+{
+  "mappings": [
+    {
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "connection-reset"
+          }
+        }
+      },
+      "response": {
+        "fault": "CONNECTION_RESET_BY_PEER"
+      }
+    },
+    {
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "malformed"
+          }
+        }
+      },
+      "response": {
+        "fault": "MALFORMED_RESPONSE_CHUNK"
+      }
+    },
+    {
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "empty"
+          }
+        }
+      },
+      "response": {
+        "fault": "EMPTY_RESPONSE"
+      }
+    }
+  ]
+}

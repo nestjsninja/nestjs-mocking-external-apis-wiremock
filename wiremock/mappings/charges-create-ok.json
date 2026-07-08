@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/charges"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\n  \"id\": \"ch_{{randomValue length=16 type='ALPHANUMERIC'}}\",\n  \"status\": \"succeeded\",\n  \"amount\": {{jsonPath request.body '$.amount'}},\n  \"currency\": \"{{jsonPath request.body '$.currency'}}\",\n  \"customerId\": \"{{jsonPath request.body '$.customerId'}}\",\n  \"createdAt\": \"{{now}}\"\n}"
+  }
+}

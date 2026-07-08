@@ -1,0 +1,23 @@
+{
+  "priority": 1,
+  "request": {
+    "urlPathPattern": "/v1/.*",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": {
+        "type": "authentication_error",
+        "message": "No API key provided."
+      }
+    }
+  }
+}

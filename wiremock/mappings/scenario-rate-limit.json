@@ -1,0 +1,97 @@
+{
+  "mappings": [
+    {
+      "priority": 4,
+      "scenarioName": "rate-limit",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "ok-2",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "rate-limit"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": \"ch_{{randomValue length=16 type='ALPHANUMERIC'}}\",\n  \"status\": \"succeeded\",\n  \"amount\": {{jsonPath request.body '$.amount'}},\n  \"currency\": \"{{jsonPath request.body '$.currency'}}\",\n  \"customerId\": \"{{jsonPath request.body '$.customerId'}}\",\n  \"createdAt\": \"{{now}}\"\n}"
+      }
+    },
+    {
+      "priority": 4,
+      "scenarioName": "rate-limit",
+      "requiredScenarioState": "ok-2",
+      "newScenarioState": "ok-1",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "rate-limit"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": \"ch_{{randomValue length=16 type='ALPHANUMERIC'}}\",\n  \"status\": \"succeeded\",\n  \"amount\": {{jsonPath request.body '$.amount'}},\n  \"currency\": \"{{jsonPath request.body '$.currency'}}\",\n  \"customerId\": \"{{jsonPath request.body '$.customerId'}}\",\n  \"createdAt\": \"{{now}}\"\n}"
+      }
+    },
+    {
+      "priority": 4,
+      "scenarioName": "rate-limit",
+      "requiredScenarioState": "ok-1",
+      "newScenarioState": "Throttled",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "rate-limit"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": \"ch_{{randomValue length=16 type='ALPHANUMERIC'}}\",\n  \"status\": \"succeeded\",\n  \"amount\": {{jsonPath request.body '$.amount'}},\n  \"currency\": \"{{jsonPath request.body '$.currency'}}\",\n  \"customerId\": \"{{jsonPath request.body '$.customerId'}}\",\n  \"createdAt\": \"{{now}}\"\n}"
+      }
+    },
+    {
+      "priority": 4,
+      "scenarioName": "rate-limit",
+      "requiredScenarioState": "Throttled",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/charges",
+        "headers": {
+          "x-mock-scenario": {
+            "equalTo": "rate-limit"
+          }
+        }
+      },
+      "response": {
+        "status": 429,
+        "headers": {
+          "Content-Type": "application/json",
+          "Retry-After": "30"
+        },
+        "jsonBody": {
+          "error": {
+            "type": "rate_limit_error",
+            "message": "Too many requests. Slow down."
+          }
+        }
+      }
+    }
+  ]
+}

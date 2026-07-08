@@ -1,0 +1,6 @@
+{
+  "id": "re_{{randomValue length=16 type='ALPHANUMERIC'}}",
+  "chargeId": "{{jsonPath request.body '$.chargeId'}}",
+  "status": "refunded",
+  "createdAt": "{{now}}"
+}

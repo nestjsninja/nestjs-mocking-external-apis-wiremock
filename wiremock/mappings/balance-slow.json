@@ -1,0 +1,20 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/balance",
+    "headers": {
+      "x-mock-scenario": {
+        "equalTo": "slow"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "balance.json",
+    "fixedDelayMilliseconds": 5000
+  }
+}

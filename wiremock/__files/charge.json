@@ -1,0 +1,8 @@
+{
+  "id": "{{request.pathSegments.[2]}}",
+  "status": "succeeded",
+  "amount": 4990,
+  "currency": "EUR",
+  "customerId": "cus_1",
+  "createdAt": "{{now}}"
+}

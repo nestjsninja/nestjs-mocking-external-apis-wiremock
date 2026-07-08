@@ -1,0 +1,8 @@
+services:
+  wiremock:
+    image: wiremock/wiremock:3.13.0
+    ports:
+      - '3010:8080'
+    volumes:
+      - ./wiremock:/home/wiremock
+    command: ['--verbose', '--global-response-templating']
